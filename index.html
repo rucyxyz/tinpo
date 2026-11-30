@@ -19,29 +19,23 @@
 :root{
   color-scheme: dark;
   --bg-app:#313338;
-  --bg-side:#2b2d31;
   --bg-deep:#1e1f22;
   --bg-card:#2b2d31;
   --bg-hover:#35373c;
-  --bg-active:#404249;
   --bg-input:#1e1f22;
   --divider:#3f4147;
   --text:#dbdee1;
   --text-head:#f2f3f5;
-  --side-text:#b5bac1;
   --muted:#949ba4;
-  --link:#00a8fc;
   --blurple:#5865f2;
   --blurple-h:#4752c4;
   --green:#23a55a;
-  --green-h:#1a8f4c;
   --red:#da373c;
   --red-h:#a12828;
   --btn-sec:#4e5058;
   --btn-sec-h:#6d6f78;
   --scroll:#1a1b1e;
   --scroll-h:#111214;
-  --overlay:rgba(0,0,0,.6);
   --ok:#3ba55d;
   --warn:#faa61a;
   --danger:#ed4245;
@@ -51,23 +45,18 @@
 [data-theme="light"]{
   color-scheme: light;
   --bg-app:#ffffff;
-  --bg-side:#f2f3f5;
   --bg-deep:#e3e5e8;
   --bg-card:#f2f3f5;
   --bg-hover:#ebedef;
-  --bg-active:#e3e5e8;
   --bg-input:#ebedef;
   --divider:#dcddde;
   --text:#313338;
   --text-head:#060607;
-  --side-text:#4e5058;
   --muted:#5c5e66;
-  --link:#006ce7;
   --btn-sec:#e3e5e8;
   --btn-sec-h:#d7d9dc;
   --scroll:#c4c9ce;
   --scroll-h:#b3b8be;
-  --overlay:rgba(0,0,0,.4);
   --ok:#248046;
   --warn:#a8761a;
   --danger:#da373c;
@@ -75,7 +64,7 @@
 
 *{box-sizing:border-box}
 
-html,body{margin:0;height:100%}
+html,body{margin:0;min-height:100%}
 
 body{
   background:var(--bg-app);
@@ -94,88 +83,8 @@ body{
 
 .hidden{display:none !important}
 
-/* ---------- レイアウト ---------- */
-.app{display:flex;height:100vh;overflow:hidden}
-
-.sidebar{
-  width:232px;flex:0 0 232px;
-  background:var(--bg-side);
-  display:flex;flex-direction:column;
-  border-right:1px solid var(--divider);
-  transition:background .15s;
-}
-
-.side-head{padding:16px 12px 10px;border-bottom:1px solid var(--divider)}
-
-.side-title{
-  font-size:20px;font-weight:700;color:var(--text-head);
-  padding:0 4px 12px;letter-spacing:-.01em;
-}
-
-.search{position:relative}
-.search input{
-  width:100%;height:32px;
-  background:var(--bg-input);border:none;border-radius:var(--radius);
-  color:var(--text);padding:0 8px 0 28px;
-  font-family:inherit;font-size:13px;outline:none;
-}
-.search input::placeholder{color:var(--muted)}
-.search svg{
-  position:absolute;left:8px;top:50%;transform:translateY(-50%);
-  width:14px;height:14px;color:var(--muted);pointer-events:none;
-}
-
-.side-list{flex:1;overflow-y:auto;padding:8px}
-
-.side-item{
-  display:flex;align-items:center;gap:10px;
-  padding:6px 8px;margin-bottom:2px;
-  border-radius:4px;color:var(--side-text);cursor:pointer;
-  font-size:14px;font-weight:500;user-select:none;
-  transition:background .1s,color .1s;
-}
-.side-item:hover{background:var(--bg-hover);color:var(--text-head)}
-.side-item.active{background:var(--bg-active);color:var(--text-head)}
-.side-item svg{width:18px;height:18px;flex:0 0 auto;opacity:.9}
-.side-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
-.side-foot{
-  border-top:1px solid var(--divider);
-  padding:8px;background:var(--bg-side);
-}
-
-.theme-btn{
-  display:flex;align-items:center;gap:10px;width:100%;
-  height:38px;padding:0 8px;border-radius:4px;
-  background:transparent;color:var(--side-text);
-  border:none;font-size:14px;font-weight:500;
-  cursor:pointer;text-align:left;
-  transition:background .1s,color .1s;
-}
-.theme-btn:hover{background:var(--bg-hover);color:var(--text-head)}
-.theme-btn svg{width:18px;height:18px;flex:0 0 auto}
-.theme-btn .ic-sun{display:none}
-[data-theme="light"] .theme-btn .ic-sun{display:block}
-[data-theme="light"] .theme-btn .ic-moon{display:none}
-
-.nav-toggle{
-  display:none;
-  position:fixed;top:12px;left:12px;z-index:40;
-  width:36px;height:36px;padding:0;
-  align-items:center;justify-content:center;
-  background:var(--bg-side);color:var(--text-head);
-  border:none;border-radius:var(--radius);cursor:pointer;
-  box-shadow:0 2px 8px rgba(0,0,0,.24);
-}
-.nav-toggle svg{width:20px;height:20px}
-
-.overlay{
-  display:none;position:fixed;inset:0;z-index:30;
-  background:var(--overlay);
-}
-
-.content{flex:1;overflow-y:auto}
-.content-inner{max-width:760px;padding:40px 40px 80px}
+.content{min-height:100vh}
+.content-inner{max-width:760px;margin:0 auto;padding:40px 24px 96px}
 
 .content-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .content-title{font-size:20px;font-weight:700;color:var(--text-head);margin:0 0 8px;letter-spacing:-.01em}
@@ -191,6 +100,20 @@ body{
 .close-btn:hover{border-color:var(--text-head);color:var(--text-head)}
 
 .divider{height:1px;background:var(--divider);margin:0 0 20px}
+
+/* ---------- 検索 ---------- */
+.search-wrap{position:relative;margin-bottom:16px}
+.search-wrap input{
+  width:100%;height:36px;
+  background:var(--bg-input);border:none;border-radius:var(--radius);
+  color:var(--text);padding:0 10px 0 34px;
+  font-family:inherit;font-size:14px;outline:none;
+}
+.search-wrap input::placeholder{color:var(--muted)}
+.search-wrap svg{
+  position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;color:var(--muted);pointer-events:none;
+}
 
 /* ---------- カード ---------- */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
@@ -257,12 +180,6 @@ select{
 .ta-wrap.masked textarea{-webkit-text-security:disc}
 .ta-wrap.masked .eye .eye-on{display:none}
 .ta-wrap.masked .eye .eye-off{display:block}
-
-/* ---------- スライダー ---------- */
-.slider-field{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.slider-field label{color:var(--text-head);font-size:12px;font-weight:700;text-transform:uppercase;white-space:nowrap}
-.slider-field input[type="range"]{flex:1;padding:0;background:transparent;border:none;accent-color:var(--blurple)}
-.slider-field .slider-val{color:var(--text-head);font-size:13px;font-weight:600;min-width:24px;text-align:right}
 
 /* ---------- セクション ---------- */
 .sec{border-top:1px solid var(--divider);padding-top:4px}
@@ -332,49 +249,33 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .danger{color:var(--danger)}
 .info{color:var(--muted)}
 
-@media (max-width:720px){
-  .app{display:block;height:100vh}
-  .sidebar{
-    position:fixed;top:0;bottom:0;left:0;z-index:35;
-    width:264px;flex:0 0 264px;
-    transform:translateX(-100%);
-    transition:transform .18s ease;
-    box-shadow:0 8px 16px rgba(0,0,0,.24);
-  }
-  .app.nav-open .sidebar{transform:translateX(0)}
-  .app.nav-open .overlay{display:block}
-  .nav-toggle{display:flex}
-  .content{height:100vh;overflow-y:auto}
-  .content-inner{padding:60px 16px 64px}
+/* ---------- テーマボタン ---------- */
+.theme-fab{
+  position:fixed;right:20px;bottom:20px;z-index:20;
+  width:40px;height:40px;border-radius:50%;padding:0;
+  background:var(--bg-card);color:var(--muted);
+  border:1px solid var(--divider);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.24);
+}
+.theme-fab:hover{color:var(--text-head);background:var(--bg-hover)}
+.theme-fab svg{width:18px;height:18px}
+.theme-fab .ic-sun{display:none}
+[data-theme="light"] .theme-fab .ic-sun{display:block}
+[data-theme="light"] .theme-fab .ic-moon{display:none}
+
+@media (max-width:560px){
+  .content-inner{padding:28px 16px 96px}
   .cards{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
-<button class="nav-toggle" id="navToggle" aria-label="メニュー">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+<main class="content" id="content"></main>
+<button class="theme-fab" id="themeBtn" aria-label="テーマ切替">
+  <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+  <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
 </button>
-<div class="overlay" id="overlay"></div>
-<div class="app" id="app">
-  <aside class="sidebar">
-    <div class="side-head">
-      <div class="side-title">ツール一覧</div>
-      <div class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="search" placeholder="検索" autocomplete="off">
-      </div>
-    </div>
-    <div class="side-list" id="sideList"></div>
-    <div class="side-foot">
-      <button class="theme-btn" id="themeBtn">
-        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
-        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <span id="themeLabel">ライトテーマ</span>
-      </button>
-    </div>
-  </aside>
-  <main class="content" id="content"></main>
-</div>
 
 <script>
 const BASE = 'https://discord.com/api/v10';
@@ -434,16 +335,10 @@ const cleanToken = t => {
 const parseTokens = s => (s || '').split(/[\s,]+/).map(cleanToken).filter(Boolean);
 
 /* ================= テーマ ================= */
-const themeLabel = () => $('#themeLabel');
 function applyTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
   try { localStorage.setItem('tinpo-theme', t); } catch (e) {}
-  const l = themeLabel();
-  if (l) l.textContent = t === 'light' ? 'ダークテーマ' : 'ライトテーマ';
 }
-
-/* ================= モバイルメニュー ================= */
-function closeNav() { $('#app').classList.remove('nav-open'); }
 
 /* ================= hCaptcha ================= */
 let hcScriptLoaded = false;
@@ -711,23 +606,6 @@ const ACTIVITY_TYPES = ['Playing','Streaming','Listening','Watching','Competing'
 const POLL_DURATIONS = ['1時間','4時間','8時間','24時間','3日','1週間'];
 
 const TOOLS = [
-  { id:'tokenchecker', icon:'tokenchecker', title:'Token Checker', desc:'トークンの有効性・ニトロ・レート制限を一括でチェックします。',
-    fields:[
-      {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
-      {t:'toggle', label:'アカウント情報を表示'}
-    ], run: runTokenChecker },
-
-  { id:'joiner', icon:'joiner', title:'Joiner & Leaver', desc:'大量のアカウントでサーバーへの参加・退出を自動化します。',
-    buttonsRow:true,
-    buttons:[ {label:'参加', kind:'run', color:'blue'}, {label:'退出', kind:'act', act:'leaveServer', color:'blue'} ],
-    fields:[
-      {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
-      {t:'text', label:'招待リンク または サーバーID', ph:'https://discord.gg/xxxx'},
-      {t:'toggle', label:'参加後に自動退出'},
-      {t:'toggle', label:'正常実行できない場合にキャンセルする'},
-      {t:'helper', text:'1アカウントごとの待機3秒 / captcha最大試行4回 / プロキシ経由 はコード固定。429は retry_after 秒待って自動再試行します。'}
-    ], run: runJoiner },
-
   { id:'raider', icon:'raider', title:'Raider', desc:'大量のアカウントでメッセージを高速連投し、チャンネルを埋め尽くします。',
     buttons:[
       { label:'実行', kind:'run', color:'blue' },
@@ -761,14 +639,16 @@ const TOOLS = [
       {t:'text', label:'リプライ先メッセージ', ph:'123456789012345678'}
     ], run: runRaider },
 
-  { id:'dmspammer', icon:'dmspammer', title:'DM Spammer', desc:'複数アカウントから大量のDMとフレンド申請を送信します。',
+  { id:'joiner', icon:'joiner', title:'Joiner & Leaver', desc:'大量のアカウントでサーバーへの参加・退出を自動化します。',
+    buttonsRow:true,
+    buttons:[ {label:'参加', kind:'run', color:'blue'}, {label:'退出', kind:'act', act:'leaveServer', color:'blue'} ],
     fields:[
       {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
-      {t:'text', label:'サーバーID', ph:'空欄で下のユーザーIDを使用'},
-      {t:'area', label:'ユーザーID', ph:'カンマ / 改行 / スペースで区切る'},
-      {t:'area', label:'DMメッセージ'},
-      {t:'toggles', items:['フレンド申請を送る','DMを送る']}
-    ], run: runDmSpammer },
+      {t:'text', label:'招待リンク または サーバーID', ph:'https://discord.gg/xxxx'},
+      {t:'toggle', label:'参加後に自動退出'},
+      {t:'toggle', label:'正常実行できない場合にキャンセルする'},
+      {t:'helper', text:'1アカウントごとの待機3秒 / captcha最大試行4回 / プロキシ経由 はコード固定。429は retry_after 秒待って自動再試行します。'}
+    ], run: runJoiner },
 
   { id:'group', icon:'group', title:'Group DM Spammer', desc:'グループDMを大量に作成し、メッセージを送信します。',
     buttonsRow:true,
@@ -785,74 +665,14 @@ const TOOLS = [
       {t:'num', label:'送信回数', val:1}
     ], run: runGroup },
 
-  { id:'thread', icon:'thread', title:'Thread Spammer', desc:'スレッドを大量に作成します。',
+  { id:'dmspammer', icon:'dmspammer', title:'DM Spammer', desc:'複数アカウントから大量のDMとフレンド申請を送信します。',
     fields:[
       {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
-      {t:'text', label:'チャンネルID', ph:'123456789012345678'},
-      {t:'text', label:'スレッド名', ph:'thread'},
-      {t:'num', label:'作成数', val:1}
-    ], run: runThread },
-
-  { id:'reaction', icon:'reaction', title:'Reaction Spammer', desc:'メッセージにリアクションを大量に付与します。',
-    fields:[
-      {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
-      {t:'text', label:'サーバーID', ph:'123456789012345678'},
-      {t:'text', label:'チャンネルID', ph:'123456789012345678'},
-      {t:'btn', label:'全チャンネル取得', act:'fetchAllChannels', style:'sm'},
-      {t:'text', label:'メッセージID', ph:'空欄で最新メッセージ'},
-      {t:'text', label:'絵文字', ph:'🔥 / ピリオド区切りで複数'},
-      {t:'num', label:'回数', val:20},
-      {t:'num', label:'間隔', val:50, unit:'ms'},
-      {t:'toggle', label:'古いメッセージからリアクションする'}
-    ], run: runReaction },
-
-  { id:'vc', icon:'vc', title:'VC Spammer', desc:'ボイスチャンネルへの参加・退出を連打します。参加したまま滞在することもできます。',
-    buttonsRow:true,
-    buttons:[ {label:'参加', kind:'run', color:'blue'}, {label:'退出', kind:'act', act:'vcLeave', color:'red'} ],
-    fields:[
-      {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
-      {t:'text', label:'サーバーID', ph:'123456789012345678'},
-      {t:'text', label:'ボイスチャンネルID', ph:'123456789012345678'},
-      {t:'toggle', label:'繰り返し（参加⇄退出を連打）'},
-      {t:'num', label:'繰り返し回数', val:10}
-    ], run: runVc },
-
-  { id:'slash', icon:'slash', title:'Slash Command Runner', desc:'スラッシュコマンドを複数アカウントで一括実行します。',
-    fields:[
-      {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
-      {t:'text', label:'チャンネルID', ph:'123456789012345678'},
-      {t:'text', label:'コマンド名', ph:'ping'},
-      {t:'num', label:'実行回数', val:10},
-      {t:'toggle', label:'ボイスチャンネルを含める'}
-    ], run: runSlash },
-
-  { id:'button', icon:'button', title:'Button Pusher', desc:'メッセージのボタンやセレクトメニューを自動でクリックします。',
-    fields:[
-      {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
-      {t:'text', label:'サーバーID', ph:'123456789012345678'},
-      {t:'text', label:'チャンネルID', ph:'123456789012345678'},
-      {t:'text', label:'メッセージID', ph:'123456789012345678'},
-      {t:'text', label:'ボタン番号', ph:'1,2,3（左から・空欄で全部）'},
-      {t:'num', label:'クリック回数', val:5}
-    ], run: runButton },
-
-  { id:'webhook', icon:'webhook', title:'Webhook Spammer', desc:'Webhookを作成して大量に送信し、最後に削除します。',
-    fields:[
-      {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
-      {t:'text', label:'サーバーID', ph:'123456789012345678'},
-      {t:'text', label:'Webhook Name', ph:'Captain Hook'},
-      {t:'area', label:'メッセージ内容', val:'@everyone'},
-      {t:'num', label:'送信回数', val:10},
-      {t:'toggle', label:'終了後にWebhookを削除'}
-    ], run: runWebhook },
-
-  { id:'invite', icon:'invite', title:'Invite Generator', desc:'招待リンクを上限まで大量に生成します。',
-    fields:[
-      {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
-      {t:'text', label:'サーバーID', ph:'123456789012345678'},
-      {t:'num', label:'生成数', val:50, unit:'件'},
-      {t:'toggle', label:'無限に生成'}
-    ], run: runInvite },
+      {t:'text', label:'サーバーID', ph:'空欄で下のユーザーIDを使用'},
+      {t:'area', label:'ユーザーID', ph:'カンマ / 改行 / スペースで区切る'},
+      {t:'area', label:'DMメッセージ'},
+      {t:'toggles', items:['フレンド申請を送る','DMを送る']}
+    ], run: runDmSpammer },
 
   { id:'profile', icon:'profile', title:'Profile Editor', desc:'表示名・自己紹介・アイコンなどを一括で変更します。',
     fields:[
@@ -867,6 +687,87 @@ const TOOLS = [
       {t:'btn', label:'ギルド一覧取得', act:'fetchGuilds', style:'sm'},
       {t:'text', label:'ギルドタグ 文字列', ph:'TAG'}
     ], run: runProfile },
+
+  { id:'thread', icon:'thread', title:'Thread Spammer', desc:'スレッドを大量に作成します。',
+    fields:[
+      {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
+      {t:'text', label:'チャンネルID', ph:'123456789012345678'},
+      {t:'text', label:'スレッド名', ph:'thread'},
+      {t:'num', label:'作成数', val:1}
+    ], run: runThread },
+
+  { id:'invite', icon:'invite', title:'Invite Generator', desc:'招待リンクを上限まで大量に生成します。',
+    fields:[
+      {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
+      {t:'text', label:'サーバーID', ph:'123456789012345678'},
+      {t:'num', label:'生成数', val:50, unit:'件'},
+      {t:'toggle', label:'無限に生成'}
+    ], run: runInvite },
+
+  { id:'vc', icon:'vc', title:'VC Spammer', desc:'ボイスチャンネルへの参加・退出を連打します。参加したまま滞在することもできます。',
+    buttonsRow:true,
+    buttons:[ {label:'参加', kind:'run', color:'blue'}, {label:'退出', kind:'act', act:'vcLeave', color:'red'} ],
+    fields:[
+      {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
+      {t:'text', label:'サーバーID', ph:'123456789012345678'},
+      {t:'text', label:'ボイスチャンネルID', ph:'123456789012345678'},
+      {t:'toggle', label:'繰り返し（参加⇄退出を連打）'},
+      {t:'num', label:'繰り返し回数', val:10}
+    ], run: runVc },
+
+  { id:'tokenchecker', icon:'tokenchecker', title:'Token Checker', desc:'トークンの有効性・ニトロ・レート制限を一括でチェックします。',
+    fields:[
+      {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
+      {t:'toggle', label:'アカウント情報を表示'}
+    ], run: runTokenChecker },
+
+  { id:'slash', icon:'slash', title:'Slash Command Runner', desc:'スラッシュコマンドを複数アカウントで一括実行します。',
+    fields:[
+      {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
+      {t:'text', label:'チャンネルID', ph:'123456789012345678'},
+      {t:'text', label:'コマンド名', ph:'ping'},
+      {t:'num', label:'実行回数', val:10},
+      {t:'toggle', label:'ボイスチャンネルを含める'}
+    ], run: runSlash },
+
+  { id:'reaction', icon:'reaction', title:'Reaction Spammer', desc:'メッセージにリアクションを大量に付与します。',
+    fields:[
+      {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
+      {t:'text', label:'サーバーID', ph:'123456789012345678'},
+      {t:'text', label:'チャンネルID', ph:'123456789012345678'},
+      {t:'btn', label:'全チャンネル取得', act:'fetchAllChannels', style:'sm'},
+      {t:'text', label:'メッセージID', ph:'空欄で最新メッセージ'},
+      {t:'text', label:'絵文字', ph:'🔥 / ピリオド区切りで複数'},
+      {t:'num', label:'回数', val:20},
+      {t:'num', label:'間隔', val:50, unit:'ms'},
+      {t:'toggle', label:'古いメッセージからリアクションする'}
+    ], run: runReaction },
+
+  { id:'webhook', icon:'webhook', title:'Webhook Spammer', desc:'Webhookを作成して大量に送信し、最後に削除します。',
+    fields:[
+      {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
+      {t:'text', label:'サーバーID', ph:'123456789012345678'},
+      {t:'text', label:'Webhook Name', ph:'Captain Hook'},
+      {t:'area', label:'メッセージ内容', val:'@everyone'},
+      {t:'num', label:'送信回数', val:10},
+      {t:'toggle', label:'終了後にWebhookを削除'}
+    ], run: runWebhook },
+
+  { id:'button', icon:'button', title:'Button Pusher', desc:'メッセージのボタンやセレクトメニューを自動でクリックします。',
+    fields:[
+      {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
+      {t:'text', label:'サーバーID', ph:'123456789012345678'},
+      {t:'text', label:'チャンネルID', ph:'123456789012345678'},
+      {t:'text', label:'メッセージID', ph:'123456789012345678'},
+      {t:'text', label:'ボタン番号', ph:'1,2,3（左から・空欄で全部）'},
+      {t:'num', label:'クリック回数', val:5}
+    ], run: runButton },
+
+  { id:'hypesquad', icon:'hypesquad', title:'HypeSquad Changer', desc:'HypeSquadのハウスを一括で変更します。',
+    fields:[
+      {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
+      {t:'select', label:'ハウス', options:['Bravery','Brilliance','Balance','None']}
+    ], run: runHypeSquad },
 
   { id:'status', icon:'status', title:'Status Setter', desc:'アクティビティやステータスを一括で設定します。',
     buttons:[
@@ -890,12 +791,6 @@ const TOOLS = [
       {t:'helper', text:'Timestamps は Unix 秒で入力（0で無効）。Preview で送信内容を確認できます。'}
     ], run: runStatusStart },
 
-  { id:'hypesquad', icon:'hypesquad', title:'HypeSquad Changer', desc:'HypeSquadのハウスを一括で変更します。',
-    fields:[
-      {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
-      {t:'select', label:'ハウス', options:['Bravery','Brilliance','Balance','None']}
-    ], run: runHypeSquad },
-
   { id:'report', icon:'report', title:'Mass Reporter', desc:'複数のトークンでメッセージを一括通報します。',
     fields:[
       {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
@@ -917,33 +812,13 @@ function route() {
 function navigate(url) {
   history.pushState({}, '', url);
   route();
-  closeNav();
 }
 window.addEventListener('popstate', route);
 
-/* ================= サイドバー ================= */
-function buildSidebar() {
-  $('#sideList').innerHTML = TOOLS.map(t =>
-    `<div class="side-item" data-id="${t.id}">${ICONS[t.icon] || ''}<span>${t.title}</span></div>`
-  ).join('');
-  $('#sideList').querySelectorAll('.side-item').forEach(el => {
-    el.onclick = () => navigate('?tool=' + el.dataset.id);
-  });
-}
-
-function markActive(id) {
-  document.querySelectorAll('.side-item').forEach(el => {
-    el.classList.toggle('active', el.dataset.id === id);
-  });
-}
-
+/* ================= 検索 ================= */
 function applyFilter(q) {
   const s = (q || '').toLowerCase().trim();
   const match = t => !s || (t.title + t.desc).toLowerCase().includes(s);
-  document.querySelectorAll('.side-item').forEach(el => {
-    const t = TOOLS.find(x => x.id === el.dataset.id);
-    el.classList.toggle('hidden', !t || !match(t));
-  });
   document.querySelectorAll('.card').forEach(el => {
     const t = TOOLS.find(x => x.id === el.dataset.id);
     el.classList.toggle('hidden', !t || !match(t));
@@ -955,17 +830,20 @@ function applyFilter(q) {
 /* ================= 一覧 ================= */
 function showHome() {
   document.title = 'ツール一覧';
-  markActive(null);
   const content = $('#content');
   content.innerHTML = `
     <div class="content-inner">
       <div class="content-head">
         <div>
           <h1 class="content-title">ツール一覧</h1>
-          <p class="content-desc">左の一覧または下のカードからツールを選択してください。</p>
+          <p class="content-desc">カードを選択するとツールが開きます。</p>
         </div>
       </div>
       <div class="divider"></div>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="search" placeholder="ツールを検索" autocomplete="off">
+      </div>
       <div class="cards" id="cards">
         ${TOOLS.map(t => `<div class="card" data-id="${t.id}">
           <div class="card-top">
@@ -981,8 +859,8 @@ function showHome() {
   content.querySelectorAll('.card').forEach(c => {
     c.onclick = () => navigate('?tool=' + c.dataset.id);
   });
-  applyFilter($('#search').value);
-  content.scrollTop = 0;
+  $('#search').addEventListener('input', e => applyFilter(e.target.value));
+  window.scrollTo(0, 0);
 }
 
 /* ================= フィールドHTML ================= */
@@ -1062,7 +940,6 @@ function renderButtons(t) {
 function showTool(id) {
   const t = TOOLS.find(x => x.id === id);
   document.title = t.title;
-  markActive(id);
   const content = $('#content');
   content.innerHTML = `
     <div class="content-inner">
@@ -1093,7 +970,7 @@ function showTool(id) {
   content.querySelectorAll('[data-act]').forEach(b => b.onclick = () => handleBtn(b.dataset.act));
   content.querySelectorAll('[data-eye]').forEach(b => b.onclick = () => b.closest('.ta-wrap').classList.toggle('masked'));
 
-  content.scrollTop = 0;
+  window.scrollTo(0, 0);
 }
 
 function collect() {
@@ -1761,15 +1638,11 @@ async function isInGuild(tk, gid) {
 }
 
 /* ================= 初期化 ================= */
-buildSidebar();
 applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
 $('#themeBtn').onclick = () => {
   const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
   applyTheme(next);
 };
-$('#navToggle').onclick = () => $('#app').classList.toggle('nav-open');
-$('#overlay').onclick = closeNav;
-$('#search').addEventListener('input', e => applyFilter(e.target.value));
 route();
 </script>
 </body>
