@@ -1,7 +1,216 @@
-<!DOCTYPE html>
-<html lang="ja" data-theme="dark">
-<head>
-<meta charset="UTF-8">
+<!DOCTYPE html><html lang="ja" data-theme="light"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+:root { color-scheme: dark; --bg-app: #313338; --bg-deep: #1e1f22; --bg-card: #2b2d31; --bg-hover: #35373c; --bg-input: #1e1f22; --divider: #3f4147; --text: #dbdee1; --text-head: #f2f3f5; --muted: #949ba4; --blurple: #5865f2; --blurple-h: #4752c4; --green: #23a55a; --red: #da373c; --red-h: #a12828; --btn-sec: #4e5058; --btn-sec-h: #6d6f78; --scroll: #1a1b1e; --scroll-h: #111214; --ok: #3ba55d; --warn: #faa61a; --danger: #ed4245; --radius: 3px; }
+
+[data-theme="light"] { color-scheme: light; --bg-app: #ffffff; --bg-deep: #e3e5e8; --bg-card: #f2f3f5; --bg-hover: #ebedef; --bg-input: #ebedef; --divider: #dcddde; --text: #313338; --text-head: #060607; --muted: #5c5e66; --btn-sec: #e3e5e8; --btn-sec-h: #d7d9dc; --scroll: #c4c9ce; --scroll-h: #b3b8be; --ok: #248046; --warn: #a8761a; --danger: #da373c; }
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0px; min-height: 100%; }
+
+body { background: var(--bg-app); color: var(--text); font-family: "gg sans", "Noto Sans JP", "Noto Sans", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.375; -webkit-font-smoothing: antialiased; transition: background 0.15s, color 0.15s; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+
+::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 4px; }
+
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-h); }
+
+::-webkit-scrollbar-track { background: transparent; }
+
+.hidden { display: none !important; }
+
+.content { min-height: 100vh; }
+
+.content-inner { max-width: 760px; margin: 0px auto; padding: 40px 24px 96px; }
+
+.content-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+
+.content-title { font-size: 20px; font-weight: 700; color: var(--text-head); margin: 0px 0px 8px; letter-spacing: -0.01em; }
+
+.content-desc { color: var(--muted); margin: 0px 0px 20px; font-size: 14px; line-height: 1.45; }
+
+.close-btn { flex: 0 0 auto; width: 26px; height: 26px; background: transparent; border: 2px solid var(--muted); border-radius: 50%; color: var(--muted); font-size: 13px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0px; transition: border-color 0.15s, color 0.15s; }
+
+.close-btn:hover { border-color: var(--text-head); color: var(--text-head); }
+
+.divider { height: 1px; background: var(--divider); margin: 0px 0px 20px; }
+
+.search-wrap { position: relative; margin-bottom: 16px; }
+
+.search-wrap input { width: 100%; height: 36px; background: var(--bg-input); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: var(--radius); color: var(--text); padding: 0px 10px 0px 34px; font-family: inherit; font-size: 14px; outline: none; }
+
+.search-wrap input::placeholder { color: var(--muted); }
+
+.search-wrap svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+
+.card { background: var(--bg-card); border-radius: 8px; padding: 16px; cursor: pointer; display: flex; flex-direction: column; gap: 12px; transition: background 0.12s, transform 0.12s; }
+
+.card:hover { background: var(--bg-hover); }
+
+.card:active { transform: scale(0.99); }
+
+.card-top { display: flex; gap: 12px; align-items: center; }
+
+.card-icon { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 8px; background: var(--bg-deep); color: var(--blurple); display: flex; align-items: center; justify-content: center; }
+
+.card-icon svg { width: 22px; height: 22px; }
+
+.card-title { font-weight: 700; color: var(--text-head); font-size: 15px; line-height: 1.3; }
+
+.card-desc { color: var(--muted); font-size: 13px; line-height: 1.45; flex: 1 1 0%; }
+
+.empty { color: var(--muted); padding: 32px 0px; font-size: 14px; }
+
+.form { display: flex; flex-direction: column; gap: 16px; }
+
+.field label { display: block; color: var(--text-head); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 8px; }
+
+input, textarea, select { background: var(--bg-input); border: 1px solid transparent; border-radius: var(--radius); color: var(--text); padding: 10px; font-family: inherit; font-size: 14px; width: 100%; outline: none; }
+
+input:focus, textarea:focus, select:focus { border-color: var(--blurple); }
+
+textarea { resize: vertical; min-height: 40px; line-height: 1.4; }
+
+select { appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23949ba4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 34px; cursor: pointer; }
+
+.inline { display: flex; align-items: center; gap: 10px; }
+
+.unit { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+.inline input, .inline textarea, .inline select { flex: 1 1 0%; width: auto; }
+
+.inline input[type="number"] { max-width: 120px; }
+
+.ta-wrap { position: relative; }
+
+.ta-wrap textarea { padding-right: 40px; }
+
+.eye { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; padding: 0px; background: transparent; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; border-radius: 3px; }
+
+.eye:hover { color: var(--text-head); background: var(--bg-hover); }
+
+.eye svg { width: 16px; height: 16px; stroke: currentcolor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.eye .eye-off { display: none; }
+
+.ta-wrap.masked textarea { -webkit-text-security: disc; }
+
+.ta-wrap.masked .eye .eye-on { display: none; }
+
+.ta-wrap.masked .eye .eye-off { display: block; }
+
+.sec { border-top: 1px solid var(--divider); padding-top: 4px; }
+
+.sec-head { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.02em; color: var(--text-head); padding: 10px 0px; user-select: none; }
+
+.sec-head .arrow { font-size: 10px; color: var(--muted); transition: transform 0.15s; }
+
+.sec.closed .arrow { transform: rotate(-90deg); }
+
+.sec-body { display: flex; flex-direction: column; gap: 16px; padding: 4px 0px 10px; }
+
+.sec.closed .sec-body { display: none; }
+
+.tg { display: flex; align-items: center; gap: 12px; cursor: pointer; font-size: 14px; color: var(--text); user-select: none; }
+
+.switch { position: relative; flex: 0 0 auto; width: 40px; height: 24px; }
+
+.switch input { position: absolute; inset: 0px; width: 100%; height: 100%; margin: 0px; opacity: 0; cursor: pointer; }
+
+.slider { position: absolute; inset: 0px; background: rgb(128, 132, 142); border-radius: 12px; transition: 0.15s; }
+
+.slider::before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: rgb(255, 255, 255); border-radius: 50%; transition: 0.15s; }
+
+.switch input:checked + .slider { background: var(--green); }
+
+.switch input:checked + .slider::before { transform: translateX(16px); }
+
+.switch input:focus-visible + .slider { box-shadow: 0 0 0 2px var(--blurple); }
+
+.toggles { display: flex; gap: 28px; flex-wrap: wrap; }
+
+.nums { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+
+.nitem { display: flex; align-items: center; gap: 8px; }
+
+.nitem label { color: var(--text-head); font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+.nitem input { width: 80px; }
+
+.inlinebtn { display: flex; align-items: center; gap: 10px; }
+
+.inlinebtn label { color: var(--text-head); font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+.inlinebtn input { width: 88px; }
+
+.helper { color: var(--muted); font-size: 12px; line-height: 1.55; }
+
+.tiny { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: -4px; }
+
+button { font-family: inherit; cursor: pointer; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: var(--radius); font-weight: 500; font-size: 14px; padding: 2px 16px; height: 38px; transition: background 0.17s; }
+
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-run { background: var(--blurple); color: rgb(255, 255, 255); width: 100%; margin-top: 24px; }
+
+.btn-run:hover:not(:disabled) { background: var(--blurple-h); }
+
+.btn-sm { background: var(--blurple); color: rgb(255, 255, 255); font-size: 13px; padding: 2px 12px; height: 32px; width: auto; }
+
+.btn-sm:hover:not(:disabled) { background: var(--blurple-h); }
+
+.btn-full { background: var(--blurple); color: rgb(255, 255, 255); width: 100%; font-size: 14px; }
+
+.btn-full:hover:not(:disabled) { background: var(--blurple-h); }
+
+.btn-row { display: flex; gap: 12px; margin-top: 12px; }
+
+.btn-b { flex: 1 1 0%; color: rgb(255, 255, 255); }
+
+.btn-blue { background: var(--blurple); }
+
+.btn-blue:hover:not(:disabled) { background: var(--blurple-h); }
+
+.btn-red { background: var(--red); }
+
+.btn-red:hover:not(:disabled) { background: var(--red-h); }
+
+.btn-dark { background: var(--btn-sec); color: var(--text-head); }
+
+.btn-dark:hover:not(:disabled) { background: var(--btn-sec-h); }
+
+.logbox { background: var(--bg-deep); border-radius: 4px; padding: 10px; height: 200px; overflow-y: auto; font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; font-size: 12px; margin-top: 24px; line-height: 1.5; }
+
+.log-line { padding: 1px 0px; white-space: pre-wrap; word-break: break-all; }
+
+.ok { color: var(--ok); }
+
+.warn { color: var(--warn); }
+
+.danger { color: var(--danger); }
+
+.info { color: var(--muted); }
+
+.theme-fab { position: fixed; right: 20px; bottom: 20px; z-index: 20; width: 40px; height: 40px; border-radius: 50%; padding: 0px; background: var(--bg-card); color: var(--muted); border: 1px solid var(--divider); display: flex; align-items: center; justify-content: center; box-shadow: rgba(0, 0, 0, 0.24) 0px 2px 8px; }
+
+.theme-fab:hover { color: var(--text-head); background: var(--bg-hover); }
+
+.theme-fab svg { width: 18px; height: 18px; }
+
+.theme-fab .ic-sun { display: none; }
+
+[data-theme="light"] .theme-fab .ic-sun { display: block; }
+
+[data-theme="light"] .theme-fab .ic-moon { display: none; }
+
+@media (max-width: 560px) {
+  .content-inner { padding: 28px 16px 96px; }
+  .cards { grid-template-columns: 1fr; }
+}</style>
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ツール一覧</title>
 <script>
@@ -13,268 +222,132 @@
     } catch (e) {}
   })();
 </script>
-<style>
-@charset "utf-8";
 
-:root{
-  color-scheme: dark;
-  --bg-app:#313338;
-  --bg-deep:#1e1f22;
-  --bg-card:#2b2d31;
-  --bg-hover:#35373c;
-  --bg-input:#1e1f22;
-  --divider:#3f4147;
-  --text:#dbdee1;
-  --text-head:#f2f3f5;
-  --muted:#949ba4;
-  --blurple:#5865f2;
-  --blurple-h:#4752c4;
-  --green:#23a55a;
-  --red:#da373c;
-  --red-h:#a12828;
-  --btn-sec:#4e5058;
-  --btn-sec-h:#6d6f78;
-  --scroll:#1a1b1e;
-  --scroll-h:#111214;
-  --ok:#3ba55d;
-  --warn:#faa61a;
-  --danger:#ed4245;
-  --radius:3px;
-}
-
-[data-theme="light"]{
-  color-scheme: light;
-  --bg-app:#ffffff;
-  --bg-deep:#e3e5e8;
-  --bg-card:#f2f3f5;
-  --bg-hover:#ebedef;
-  --bg-input:#ebedef;
-  --divider:#dcddde;
-  --text:#313338;
-  --text-head:#060607;
-  --muted:#5c5e66;
-  --btn-sec:#e3e5e8;
-  --btn-sec-h:#d7d9dc;
-  --scroll:#c4c9ce;
-  --scroll-h:#b3b8be;
-  --ok:#248046;
-  --warn:#a8761a;
-  --danger:#da373c;
-}
-
-*{box-sizing:border-box}
-
-html,body{margin:0;min-height:100%}
-
-body{
-  background:var(--bg-app);
-  color:var(--text);
-  font-family:"gg sans","Noto Sans JP","Noto Sans","Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,"Helvetica Neue",Helvetica,Arial,sans-serif;
-  font-size:14px;
-  line-height:1.375;
-  -webkit-font-smoothing:antialiased;
-  transition:background .15s,color .15s;
-}
-
-::-webkit-scrollbar{width:8px;height:8px}
-::-webkit-scrollbar-thumb{background:var(--scroll);border-radius:4px}
-::-webkit-scrollbar-thumb:hover{background:var(--scroll-h)}
-::-webkit-scrollbar-track{background:transparent}
-
-.hidden{display:none !important}
-
-.content{min-height:100vh}
-.content-inner{max-width:760px;margin:0 auto;padding:40px 24px 96px}
-
-.content-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.content-title{font-size:20px;font-weight:700;color:var(--text-head);margin:0 0 8px;letter-spacing:-.01em}
-.content-desc{color:var(--muted);margin:0 0 20px;font-size:14px;line-height:1.45}
-
-.close-btn{
-  flex:0 0 auto;width:26px;height:26px;
-  background:transparent;border:2px solid var(--muted);border-radius:50%;
-  color:var(--muted);font-size:13px;line-height:1;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;padding:0;transition:border-color .15s,color .15s;
-}
-.close-btn:hover{border-color:var(--text-head);color:var(--text-head)}
-
-.divider{height:1px;background:var(--divider);margin:0 0 20px}
-
-/* ---------- 検索 ---------- */
-.search-wrap{position:relative;margin-bottom:16px}
-.search-wrap input{
-  width:100%;height:36px;
-  background:var(--bg-input);border:none;border-radius:var(--radius);
-  color:var(--text);padding:0 10px 0 34px;
-  font-family:inherit;font-size:14px;outline:none;
-}
-.search-wrap input::placeholder{color:var(--muted)}
-.search-wrap svg{
-  position:absolute;left:10px;top:50%;transform:translateY(-50%);
-  width:16px;height:16px;color:var(--muted);pointer-events:none;
-}
-
-/* ---------- カード ---------- */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-
-.card{
-  background:var(--bg-card);border-radius:8px;padding:16px;
-  cursor:pointer;display:flex;flex-direction:column;gap:12px;
-  transition:background .12s,transform .12s;
-}
-.card:hover{background:var(--bg-hover)}
-.card:active{transform:scale(.99)}
-
-.card-top{display:flex;gap:12px;align-items:center}
-.card-icon{
-  flex:0 0 auto;width:40px;height:40px;border-radius:8px;
-  background:var(--bg-deep);color:var(--blurple);
-  display:flex;align-items:center;justify-content:center;
-}
-.card-icon svg{width:22px;height:22px}
-.card-title{font-weight:700;color:var(--text-head);font-size:15px;line-height:1.3}
-.card-desc{color:var(--muted);font-size:13px;line-height:1.45;flex:1}
-.card-open{
-  align-self:flex-start;background:var(--blurple);color:#fff;
-  border:none;border-radius:var(--radius);
-  padding:2px 16px;height:32px;font-size:14px;font-weight:500;cursor:pointer;
-}
-.card-open:hover{background:var(--blurple-h)}
-
-.empty{color:var(--muted);padding:32px 0;font-size:14px}
-
-/* ---------- フォーム ---------- */
-.form{display:flex;flex-direction:column;gap:16px}
-.field label{display:block;color:var(--text-head);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;margin-bottom:8px}
-
-input,textarea,select{
-  background:var(--bg-input);border:1px solid transparent;border-radius:var(--radius);
-  color:var(--text);padding:10px;font-family:inherit;font-size:14px;width:100%;outline:none;
-}
-input:focus,textarea:focus,select:focus{border-color:var(--blurple)}
-textarea{resize:vertical;min-height:40px;line-height:1.4}
-
-select{
-  appearance:none;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23949ba4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
-  background-repeat:no-repeat;background-position:right 10px center;
-  padding-right:34px;cursor:pointer;
-}
-
-.inline{display:flex;align-items:center;gap:10px}
-.unit{color:var(--muted);font-size:13px;white-space:nowrap}
-.inline input,.inline textarea,.inline select{flex:1;width:auto}
-.inline input[type="number"]{max-width:120px}
-
-.ta-wrap{position:relative}
-.ta-wrap textarea{padding-right:40px}
-.eye{
-  position:absolute;top:6px;right:6px;width:26px;height:26px;
-  padding:0;background:transparent;border:none;color:var(--muted);
-  cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:3px;
-}
-.eye:hover{color:var(--text-head);background:var(--bg-hover)}
-.eye svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.eye .eye-off{display:none}
-.ta-wrap.masked textarea{-webkit-text-security:disc}
-.ta-wrap.masked .eye .eye-on{display:none}
-.ta-wrap.masked .eye .eye-off{display:block}
-
-/* ---------- セクション ---------- */
-.sec{border-top:1px solid var(--divider);padding-top:4px}
-.sec-head{
-  display:flex;align-items:center;gap:8px;cursor:pointer;
-  font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.02em;
-  color:var(--text-head);padding:10px 0;user-select:none;
-}
-.sec-head .arrow{font-size:10px;color:var(--muted);transition:transform .15s}
-.sec.closed .arrow{transform:rotate(-90deg)}
-.sec-body{display:flex;flex-direction:column;gap:16px;padding:4px 0 10px}
-.sec.closed .sec-body{display:none}
-
-/* ---------- トグル ---------- */
-.tg{display:flex;align-items:center;gap:12px;cursor:pointer;font-size:14px;color:var(--text);user-select:none}
-.switch{position:relative;flex:0 0 auto;width:40px;height:24px}
-.switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.slider{position:absolute;inset:0;background:#80848e;border-radius:12px;transition:.15s}
-.slider::before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.15s}
-.switch input:checked + .slider{background:var(--green)}
-.switch input:checked + .slider::before{transform:translateX(16px)}
-.switch input:focus-visible + .slider{box-shadow:0 0 0 2px var(--blurple)}
-.toggles{display:flex;gap:28px;flex-wrap:wrap}
-.nums{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
-.nitem{display:flex;align-items:center;gap:8px}
-.nitem label{color:var(--text-head);font-size:12px;font-weight:700;white-space:nowrap}
-.nitem input{width:80px}
-
-.inlinebtn{display:flex;align-items:center;gap:10px}
-.inlinebtn label{color:var(--text-head);font-size:12px;font-weight:700;white-space:nowrap}
-.inlinebtn input{width:88px}
-
-.helper{color:var(--muted);font-size:12px;line-height:1.55}
-.tiny{color:var(--muted);font-size:12px;line-height:1.5;margin-top:-4px}
-
-/* ---------- ボタン ---------- */
-button{font-family:inherit;cursor:pointer;border:none;border-radius:var(--radius);font-weight:500;font-size:14px;padding:2px 16px;height:38px;transition:background .17s}
-button:disabled{opacity:.5;cursor:not-allowed}
-
-.btn-run{background:var(--blurple);color:#fff;width:100%;margin-top:24px}
-.btn-run:hover:not(:disabled){background:var(--blurple-h)}
-
-.btn-sm{background:var(--blurple);color:#fff;font-size:13px;padding:2px 12px;height:32px;width:auto}
-.btn-sm:hover:not(:disabled){background:var(--blurple-h)}
-.btn-full{background:var(--blurple);color:#fff;width:100%;font-size:14px}
-.btn-full:hover:not(:disabled){background:var(--blurple-h)}
-
-.btn-row{display:flex;gap:12px;margin-top:12px}
-.btn-b{flex:1;color:#fff}
-.btn-blue{background:var(--blurple)}
-.btn-blue:hover:not(:disabled){background:var(--blurple-h)}
-.btn-red{background:var(--red)}
-.btn-red:hover:not(:disabled){background:var(--red-h)}
-.btn-dark{background:var(--btn-sec);color:var(--text-head)}
-.btn-dark:hover:not(:disabled){background:var(--btn-sec-h)}
-
-/* ---------- ログ ---------- */
-.logbox{
-  background:var(--bg-deep);border-radius:4px;padding:10px;
-  height:200px;overflow-y:auto;
-  font-family:ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;
-  font-size:12px;margin-top:24px;line-height:1.5;
-}
-.log-line{padding:1px 0;white-space:pre-wrap;word-break:break-all}
-.ok{color:var(--ok)}
-.warn{color:var(--warn)}
-.danger{color:var(--danger)}
-.info{color:var(--muted)}
-
-/* ---------- テーマボタン ---------- */
-.theme-fab{
-  position:fixed;right:20px;bottom:20px;z-index:20;
-  width:40px;height:40px;border-radius:50%;padding:0;
-  background:var(--bg-card);color:var(--muted);
-  border:1px solid var(--divider);
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 2px 8px rgba(0,0,0,.24);
-}
-.theme-fab:hover{color:var(--text-head);background:var(--bg-hover)}
-.theme-fab svg{width:18px;height:18px}
-.theme-fab .ic-sun{display:none}
-[data-theme="light"] .theme-fab .ic-sun{display:block}
-[data-theme="light"] .theme-fab .ic-moon{display:none}
-
-@media (max-width:560px){
-  .content-inner{padding:28px 16px 96px}
-  .cards{grid-template-columns:1fr}
-}
-</style>
 </head>
 <body>
-<main class="content" id="content"></main>
+<main class="content" id="content">
+    <div class="content-inner">
+      <div class="content-head">
+        <div>
+          <h1 class="content-title">ツール一覧</h1>
+          <p class="content-desc">カードを選択するとツールが開きます。</p>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="search" placeholder="ツールを検索" autocomplete="off">
+      </div>
+      <div class="cards" id="cards">
+        <div class="card" data-id="raider">
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></div>
+            <div class="card-title">Raider</div>
+          </div>
+          <div class="card-desc">大量のアカウントでメッセージを高速連投し、チャンネルを埋め尽くします。</div>
+        </div><div class="card" data-id="joiner">
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><path d="M10 17l5-5-5-5"></path><path d="M15 12H3"></path></svg></div>
+            <div class="card-title">Joiner &amp; Leaver</div>
+          </div>
+          <div class="card-desc">大量のアカウントでサーバーへの参加・退出を自動化します。</div>
+        </div><div class="card" data-id="group">
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="2.6"></circle><circle cx="5.8" cy="9.5" r="2"></circle><circle cx="18.2" cy="9.5" r="2"></circle><path d="M8 18.5a4 4 0 0 1 8 0"></path><path d="M2.5 18.5a3.2 3.2 0 0 1 3-2.6"></path><path d="M21.5 18.5a3.2 3.2 0 0 0-3-2.6"></path></svg></div>
+            <div class="card-title">Group DM Spammer</div>
+          </div>
+          <div class="card-desc">グループDMを大量に作成し、メッセージを送信します。</div>
+        </div><div class="card" data-id="dmspammer">
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10.5l6.5 2.5L21 3z"></path><path d="M21 3l-6 18-4.5-8L21 3z"></path></svg></div>
+            <div class="card-title">DM Spammer</div>
+          </div>
+          <div class="card-desc">複数アカウントから大量のDMとフレンド申請を送信します。</div>
+        </div><div class="card" data-id="profile">
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="10" r="3"></circle><path d="M6.5 19a6 6 0 0 1 11 0"></path></svg></div>
+            <div class="card-title">Profile Editor</div>
+          </div>
+          <div class="card-desc">表示名・自己紹介・アイコンなどを一括で変更します。</div>
+        </div><div class="card" data-id="thread">
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"></path></svg></div>
+            <div class="card-title">Thread Spammer</div>
+          </div>
+          <div class="card-desc">スレッドを大量に作成します。</div>
+        </div><div class="card" data-id="invite">
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"></path><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"></path></svg></div>
+            <div class="card-title">Invite Generator</div>
+          </div>
+          <div class="card-desc">招待リンクを上限まで大量に生成します。</div>
+        </div><div class="card" data-id="vc">
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg></div>
+            <div class="card-title">VC Spammer</div>
+          </div>
+          <div class="card-desc">ボイスチャンネルへの参加・退出を連打します。参加したまま滞在することもできます。</div>
+        </div><div class="card" data-id="tokenchecker">
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg></div>
+            <div class="card-title">Token Checker</div>
+          </div>
+          <div class="card-desc">トークンの有効性・ニトロ・レート制限を一括でチェックします。</div>
+        </div><div class="card" data-id="slash">
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"></rect><path d="M14 7.5l-4 9"></path></svg></div>
+            <div class="card-title">Slash Command Runner</div>
+          </div>
+          <div class="card-desc">スラッシュコマンドを複数アカウントで一括実行します。</div>
+        </div><div class="card" data-id="reaction">
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01M15 9h.01"></path></svg></div>
+            <div class="card-title">Reaction Spammer</div>
+          </div>
+          <div class="card-desc">メッセージにリアクションを大量に付与します。</div>
+        </div><div class="card" data-id="webhook">
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6"></path><path d="M12 4v9.5a3.5 3.5 0 0 1-7 0V11"></path><circle cx="5" cy="9" r="2"></circle></svg></div>
+            <div class="card-title">Webhook Spammer</div>
+          </div>
+          <div class="card-desc">Webhookを作成して大量に送信し、最後に削除します。</div>
+        </div><div class="card" data-id="button">
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="7" rx="3.5"></rect><circle cx="12" cy="12.5" r="1.6" fill="currentColor" stroke="none"></circle></svg></div>
+            <div class="card-title">Button Pusher</div>
+          </div>
+          <div class="card-desc">メッセージのボタンやセレクトメニューを自動でクリックします。</div>
+        </div><div class="card" data-id="hypesquad">
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg></div>
+            <div class="card-title">HypeSquad Changer</div>
+          </div>
+          <div class="card-desc">HypeSquadのハウスを一括で変更します。</div>
+        </div><div class="card" data-id="status">
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3.5" fill="currentColor"></circle></svg></div>
+            <div class="card-title">Status Setter</div>
+          </div>
+          <div class="card-desc">アクティビティやステータスを一括で設定します。</div>
+        </div><div class="card" data-id="report">
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18"></path><path d="M5 4h12l-2 4 2 4H5"></path></svg></div>
+            <div class="card-title">Mass Reporter</div>
+          </div>
+          <div class="card-desc">複数のトークンでメッセージを一括通報します。</div>
+        </div><div class="card" data-id="clone">
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></div>
+            <div class="card-title">Guild Cloner</div>
+          </div>
+          <div class="card-desc">サーバーのロール・カテゴリ・チャンネル・絵文字などを別のサーバーへ丸ごと複製します。</div>
+        </div>
+      </div>
+      <div class="empty hidden" id="cardEmpty">該当するツールがありません</div>
+    </div></main>
 <button class="theme-fab" id="themeBtn" aria-label="テーマ切替">
-  <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
-  <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"></path></svg>
+  <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
 </button>
 
 <script>
@@ -334,13 +407,11 @@ const cleanToken = t => {
 };
 const parseTokens = s => (s || '').split(/[\s,]+/).map(cleanToken).filter(Boolean);
 
-/* ================= テーマ ================= */
 function applyTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
   try { localStorage.setItem('tinpo-theme', t); } catch (e) {}
 }
 
-/* ================= hCaptcha ================= */
 let hcScriptLoaded = false;
 function loadHCaptcha() {
   return new Promise((res, rej) => {
@@ -439,7 +510,6 @@ async function solveCaptcha(sitekey, rqdata, opts = {}) {
   });
 }
 
-/* ================= HTTP ================= */
 async function dapi(path, token, opts = {}) {
   const target = BASE + path;
   const proxyUrl = apiUrl(target);
@@ -536,7 +606,6 @@ async function acceptInvite(tk, code, sessionId, captcha) {
   return { ok: false, status: res.status, retryAfter: (b && b.retry_after) || 0, body: b };
 }
 
-/* ================= ログ ================= */
 function log(msg, type = 'info') {
   const box = $('#logBox');
   if (!box) return;
@@ -546,7 +615,6 @@ function log(msg, type = 'info') {
   box.prepend(el);
 }
 
-/* ================= Gateway ================= */
 function connectGateway(token) {
   return new Promise((resolve, reject) => {
     let ws;
@@ -576,7 +644,6 @@ function connectGateway(token) {
   });
 }
 
-/* ================= アイコン ================= */
 const I = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const ICONS = {
   joiner: I('<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/>'),
@@ -594,13 +661,13 @@ const ICONS = {
   button: I('<rect x="3" y="9" width="18" height="7" rx="3.5"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor" stroke="none"/>'),
   hypesquad: I('<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'),
   status: I('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/>'),
-  report: I('<path d="M5 3v18"/><path d="M5 4h12l-2 4 2 4H5"/>')
+  report: I('<path d="M5 3v18"/><path d="M5 4h12l-2 4 2 4H5"/>'),
+  clone: I('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>')
 };
 
 const EYE_ON = '<svg class="eye-on" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYE_OFF = '<svg class="eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
 
-/* ================= ツール定義 ================= */
 const REPORT_TYPES = ['指定なし','迷惑メール','なりすまし','メンションスパム','広告','その他'];
 const ACTIVITY_TYPES = ['Playing','Streaming','Listening','Watching','Competing','Custom'];
 const POLL_DURATIONS = ['1時間','4時間','8時間','24時間','3日','1週間'];
@@ -799,10 +866,23 @@ const TOOLS = [
       {t:'inlinebtn', label:'取得件数', val:20, unit:'件', btn:'取得', act:'fetchMessages'},
       {t:'text', label:'メッセージID', ph:'123456789012345678'},
       {t:'select', label:'通報タイプ', options:REPORT_TYPES}
-    ], run: runReport }
+    ], run: runReport },
+
+  { id:'clone', icon:'clone', title:'Guild Cloner', desc:'サーバーのロール・カテゴリ・チャンネル・絵文字などを別のサーバーへ丸ごと複製します。',
+    fields:[
+      {t:'area', label:'トークン', ph:'カンマ / 改行 / スペースで区切る'},
+      {t:'btn', label:'サーバー一覧取得', act:'fetchCloneGuilds', style:'full'},
+      {t:'select', label:'複製するサーバー（元）', options:[]},
+      {t:'select', label:'複製されるサーバー（先）', options:[]},
+      {t:'toggles', items:[
+        {label:'ロール', val:true},{label:'カテゴリ', val:true},{label:'チャンネル', val:true},
+        {label:'権限上書き', val:true},{label:'絵文字', val:true},{label:'ステッカー', val:true}
+      ]},
+      {t:'toggle', label:'複製先の既存チャンネル・ロールを削除'},
+      {t:'helper', text:'トークンは元・先の両方のサーバーに参加している必要があります（管理者権限推奨）。複製先は空のサーバーを推奨。削除は元に戻せません。'}
+    ], run: runGuildClone }
 ];
 
-/* ================= ルーター ================= */
 function route() {
   const params = new URLSearchParams(location.search);
   const id = params.get('tool');
@@ -815,7 +895,6 @@ function navigate(url) {
 }
 window.addEventListener('popstate', route);
 
-/* ================= 検索 ================= */
 function applyFilter(q) {
   const s = (q || '').toLowerCase().trim();
   const match = t => !s || (t.title + t.desc).toLowerCase().includes(s);
@@ -827,7 +906,6 @@ function applyFilter(q) {
   if (empty) empty.classList.toggle('hidden', TOOLS.some(match));
 }
 
-/* ================= 一覧 ================= */
 function showHome() {
   document.title = 'ツール一覧';
   const content = $('#content');
@@ -851,7 +929,6 @@ function showHome() {
             <div class="card-title">${t.title}</div>
           </div>
           <div class="card-desc">${t.desc}</div>
-          <button class="card-open">開く</button>
         </div>`).join('')}
       </div>
       <div class="empty hidden" id="cardEmpty">該当するツールがありません</div>
@@ -863,16 +940,18 @@ function showHome() {
   window.scrollTo(0, 0);
 }
 
-/* ================= フィールドHTML ================= */
 function fieldHTML(f) {
   if (f.t === 'helper') return `<div class="tiny">${f.text}</div>`;
 
   if (f.t === 'toggle')
-    return `<label class="tg"><span class="switch"><input type="checkbox" data-label="${f.label}"><span class="slider"></span></span><span>${f.label}</span></label>`;
+    return `<label class="tg"><span class="switch"><input type="checkbox" data-label="${f.label}"${f.val ? ' checked' : ''}><span class="slider"></span></span><span>${f.label}</span></label>`;
 
   if (f.t === 'toggles')
-    return `<div class="toggles">` + f.items.map(l =>
-      `<label class="tg"><span class="switch"><input type="checkbox" data-label="${l}"><span class="slider"></span></span><span>${l}</span></label>`).join('') + `</div>`;
+    return `<div class="toggles">` + f.items.map(l => {
+      const label = typeof l === 'string' ? l : l.label;
+      const on = (typeof l === 'object' && l.val) ? ' checked' : '';
+      return `<label class="tg"><span class="switch"><input type="checkbox" data-label="${label}"${on}><span class="slider"></span></span><span>${label}</span></label>`;
+    }).join('') + `</div>`;
 
   if (f.t === 'nums')
     return `<div class="nums">` + f.items.map(n =>
@@ -989,7 +1068,6 @@ async function firstTextChannel(gid, tk) {
   return chs.find(c => c.type === 0);
 }
 
-/* ================= ボタンアクション ================= */
 async function handleBtn(act) {
   const v = collect();
   const tk = parseTokens(v['トークン'])[0];
@@ -1039,6 +1117,20 @@ async function handleBtn(act) {
         sel.innerHTML = '<option value="">-- 選択 --</option>' +
           guilds.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
       }
+      log(`サーバー ${guilds.length}件 取得`, 'ok');
+    } catch (e) { log('取得失敗: ' + e.message, 'danger'); }
+  }
+
+  if (act === 'fetchCloneGuilds') {
+    try {
+      const guilds = await dapi('/users/@me/guilds', tk);
+      const fill = label => {
+        const sel = document.querySelector(`#toolForm [data-label="${label}"]`);
+        if (sel) sel.innerHTML = '<option value="">-- 選択 --</option>' +
+          guilds.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
+      };
+      fill('複製するサーバー（元）');
+      fill('複製されるサーバー（先）');
       log(`サーバー ${guilds.length}件 取得`, 'ok');
     } catch (e) { log('取得失敗: ' + e.message, 'danger'); }
   }
@@ -1100,7 +1192,6 @@ async function handleBtn(act) {
   }
 }
 
-/* ================= 各ツール ================= */
 async function runTokenChecker(v) {
   const toks = parseTokens(v['トークン']);
   let ok = 0, bad = 0, nitro = 0, lim = 0;
@@ -1256,7 +1347,6 @@ async function runWebhook(v) {
   log('完了', 'ok');
 }
 
-/* ============ Joiner ============ */
 async function runJoiner(v) {
   USE_PROXY = true;
   const perWait = 3000;
@@ -1626,7 +1716,194 @@ async function runButton(v) {
   log('クリック完了', 'ok');
 }
 
-/* ================= ヘルパー ================= */
+async function fetchBin(url) {
+  const targets = [WORKER + '?url=' + encodeURIComponent(url), url];
+  let last;
+  for (const u of targets) {
+    try {
+      const r = await fetch(u);
+      if (r.ok) return await r.blob();
+      last = new Error('HTTP ' + r.status);
+    } catch (e) { last = e; }
+  }
+  throw last || new Error('取得失敗');
+}
+
+async function cdnToDataUri(url) {
+  const blob = await fetchBin(url);
+  return await new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => res(fr.result);
+    fr.onerror = rej;
+    fr.readAsDataURL(blob);
+  });
+}
+
+async function dapiForm(path, token, form) {
+  const headers = {
+    'Authorization': hdr(token),
+    'X-Super-Properties': X_SUPER_PROPERTIES,
+    'User-Agent': DISCORD_UA,
+    'X-Discord-Locale': 'ja-JP',
+    'X-Discord-Timezone': 'Asia/Tokyo',
+    'Accept': '*/*'
+  };
+  const res = await fetch(apiUrl(BASE + path), { method: 'POST', headers, body: form });
+  if (res.status === 204) return null;
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+
+async function runGuildClone(v) {
+  const toks = parseTokens(v['トークン']);
+  if (!toks.length) return log('トークンが必要', 'warn');
+  const src = (v['複製するサーバー（元）'] || '').trim();
+  const dst = (v['複製されるサーバー（先）'] || '').trim();
+  if (!src || !dst) return log('元と先のサーバーを選択してください', 'warn');
+  if (src === dst) return log('元と先が同じサーバーです', 'warn');
+
+  const doRoles = !!v['ロール'], doCats = !!v['カテゴリ'], doCh = !!v['チャンネル'];
+  const doPerm = !!v['権限上書き'], doEmoji = !!v['絵文字'], doSticker = !!v['ステッカー'];
+  const wipe = !!v['複製先の既存チャンネル・ロールを削除'];
+
+  let ri = 0;
+  const rot = () => toks[ri++ % toks.length];
+  const map = { [src]: dst };
+  const mapId = id => map[id] || null;
+  const ow = list => !doPerm || !list ? [] : list
+    .map(o => { const id = mapId(o.id); return id ? { id, type: o.type, allow: o.allow, deny: o.deny } : null; })
+    .filter(Boolean);
+
+  log('複製開始: ' + src + ' → ' + dst, 'info');
+
+  if (wipe) {
+    log('複製先の既存項目を削除中...', 'warn');
+    try {
+      for (const c of await dapiRetry(`/guilds/${dst}/channels`, toks[0])) {
+        if (STOP) break;
+        await dapiRetry(`/channels/${c.id}`, rot(), { method: 'DELETE' }).catch(() => log('チャンネル削除失敗: ' + c.name, 'danger'));
+      }
+      for (const r of await dapiRetry(`/guilds/${dst}/roles`, toks[0])) {
+        if (STOP || r.id === dst || r.managed) continue;
+        await dapiRetry(`/guilds/${dst}/roles/${r.id}`, rot(), { method: 'DELETE' }).catch(() => log('ロール削除失敗: ' + r.name, 'danger'));
+      }
+      log('削除完了', 'ok');
+    } catch (e) { log('削除失敗: ' + e.message, 'danger'); }
+  }
+
+  if (doRoles && !STOP) {
+    try {
+      const roles = await dapiRetry(`/guilds/${src}/roles`, toks[0]);
+      const everyone = roles.find(r => r.id === src);
+      if (everyone) {
+        await dapiRetry(`/guilds/${dst}/roles/${dst}`, rot(), {
+          method: 'PATCH', body: JSON.stringify({ permissions: everyone.permissions })
+        }).catch(() => {});
+      }
+      for (const r of roles) {
+        if (STOP) break;
+        if (r.id === src || r.managed) continue;
+        try {
+          const nr = await dapiRetry(`/guilds/${dst}/roles`, rot(), {
+            method: 'POST',
+            body: JSON.stringify({
+              name: r.name, color: r.color, hoist: r.hoist, mentionable: r.mentionable,
+              permissions: r.permissions, unicode_emoji: r.unicode_emoji || undefined
+            })
+          });
+          map[r.id] = nr.id;
+        } catch (e) { log('ロール作成失敗: ' + r.name + ' :: ' + e.message, 'danger'); }
+      }
+      log('ロール複製完了', 'ok');
+    } catch (e) { log('ロール取得失敗: ' + e.message, 'danger'); }
+  }
+
+  let srcChs = [];
+  try { srcChs = await dapiRetry(`/guilds/${src}/channels`, toks[0]); }
+  catch (e) { log('チャンネル取得失敗: ' + e.message, 'danger'); }
+
+  if (doCats && !STOP) {
+    for (const c of srcChs.filter(c => c.type === 4).sort((a, b) => a.position - b.position)) {
+      if (STOP) break;
+      try {
+        const nc = await dapiRetry(`/guilds/${dst}/channels`, rot(), {
+          method: 'POST',
+          body: JSON.stringify({ name: c.name, type: 4, position: c.position, permission_overwrites: ow(c.permission_overwrites) })
+        });
+        map[c.id] = nc.id;
+      } catch (e) { log('カテゴリ作成失敗: ' + c.name + ' :: ' + e.message, 'danger'); }
+    }
+    log('カテゴリ複製完了', 'ok');
+  }
+
+  if (doCh && !STOP) {
+    const list = srcChs.filter(c => [0, 2, 5, 13, 15].includes(c.type)).sort((a, b) => a.position - b.position);
+    for (const c of list) {
+      if (STOP) break;
+      const body = {
+        name: c.name, type: c.type, position: c.position,
+        topic: c.topic || undefined, nsfw: c.nsfw,
+        rate_limit_per_user: c.rate_limit_per_user || undefined,
+        parent_id: mapId(c.parent_id) || undefined,
+        permission_overwrites: ow(c.permission_overwrites)
+      };
+      if (c.default_auto_archive_duration) body.default_auto_archive_duration = c.default_auto_archive_duration;
+      if (c.type === 2) {
+        body.bitrate = c.bitrate; body.user_limit = c.user_limit;
+        body.video_quality_mode = c.video_quality_mode;
+        if (c.rtc_region) body.rtc_region = c.rtc_region;
+      }
+      if (c.type === 15) {
+        const tags = (c.available_tags || []).map(t => ({ name: t.name, moderated: !!t.moderated, emoji_name: t.emoji_name || undefined }));
+        body.available_tags = tags.length ? tags : [{ name: 'General', moderated: false }];
+      }
+      try {
+        const nc = await dapiRetry(`/guilds/${dst}/channels`, rot(), { method: 'POST', body: JSON.stringify(body) });
+        map[c.id] = nc.id;
+      } catch (e) { log('チャンネル作成失敗: ' + c.name + ' :: ' + e.message, 'danger'); }
+    }
+    log('チャンネル複製完了', 'ok');
+  }
+
+  if (doEmoji && !STOP) {
+    try {
+      const emojis = await dapiRetry(`/guilds/${src}/emojis`, toks[0]);
+      for (const e of emojis) {
+        if (STOP) break;
+        try {
+          const image = await cdnToDataUri(`https://cdn.discordapp.com/emojis/${e.id}.${e.animated ? 'gif' : 'png'}?size=64`);
+          await dapiRetry(`/guilds/${dst}/emojis`, rot(), {
+            method: 'POST', body: JSON.stringify({ name: e.name, image, roles: [] })
+          });
+        } catch (err) { log('絵文字作成失敗: ' + e.name + ' :: ' + err.message, 'danger'); }
+      }
+      log('絵文字複製完了', 'ok');
+    } catch (e) { log('絵文字取得失敗: ' + e.message, 'danger'); }
+  }
+
+  if (doSticker && !STOP) {
+    try {
+      const stickers = await dapiRetry(`/guilds/${src}/stickers`, toks[0]);
+      for (const s of stickers) {
+        if (STOP) break;
+        try {
+          const lottie = s.format_type === 3;
+          const blob = await fetchBin(`https://cdn.discordapp.com/stickers/${s.id}.${lottie ? 'json' : 'png'}`);
+          const fd = new FormData();
+          fd.append('name', s.name);
+          fd.append('tags', s.tags || s.name);
+          if (s.description) fd.append('description', s.description);
+          fd.append('file', blob, lottie ? 'sticker.json' : 'sticker.png');
+          await dapiForm(`/guilds/${dst}/stickers`, rot(), fd);
+        } catch (err) { log('ステッカー作成失敗: ' + s.name + ' :: ' + err.message, 'danger'); }
+      }
+      log('ステッカー複製完了', 'ok');
+    } catch (e) { log('ステッカー取得失敗: ' + e.message, 'danger'); }
+  }
+
+  log('完了', 'ok');
+}
+
 async function resolveGuildId(code, tk) {
   try { const inv = await dapiRetry(`/invites/${code}?with_counts=true`, tk); return inv.guild?.id; }
   catch (e) { return null; }
@@ -1637,7 +1914,6 @@ async function isInGuild(tk, gid) {
   catch (e) { return false; }
 }
 
-/* ================= 初期化 ================= */
 applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
 $('#themeBtn').onclick = () => {
   const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
@@ -1645,5 +1921,6 @@ $('#themeBtn').onclick = () => {
 };
 route();
 </script>
-</body>
-</html>
+
+
+</body></html>
